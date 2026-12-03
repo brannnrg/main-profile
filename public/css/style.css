@@ -3017,3 +3017,37 @@ body.hero-ready .hud-br {
         transform: none !important;
     }
 }
+
+/* Continuous Infinite Opposing Marquees in About Ergi (?v=11) */
+.bg-m-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 36px;
+    width: max-content;
+    will-change: transform;
+}
+
+.bg-m-track-left {
+    animation: bgMarqueeLeft 24s linear infinite;
+}
+
+.bg-m-track-right {
+    animation: bgMarqueeRight 22s linear infinite;
+}
+
+@keyframes bgMarqueeLeft {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes bgMarqueeRight {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-m-track-left,
+    .bg-m-track-right {
+        animation: none !important;
+    }
+}
