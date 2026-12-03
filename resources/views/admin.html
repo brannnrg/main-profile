@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin CMS — ergigibrani.my.id</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<header class="site-nav">
+    <div class="wrap nav-inner">
+        <a class="nav-brand" href="/">
+            <span class="brand-badge">EG</span>
+            <span>Admin CMS</span>
+        </a>
+        <div class="nav-right">
+            <a class="btn btn-outline-light btn-sm" href="/">Lihat Portofolio &nearr;</a>
+            {% if is_logged_in %}
+                <form method="post" action="/admin/logout" style="margin:0;">
+                    {{ csrf_field() }}
+                    <button type="submit" class="btn btn-lime btn-sm">Logout</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main class="wrap" style="padding-top:42px; padding-bottom:72px;">
+    {% if flash %}
+        <div class="alert {{ 'alert-success' if flash.kind == 'success' else 'alert-error' }}">
+            {{ flash.message }}
+        </div>
+    {% endif %}
+
+    {% if not is_logged_in %}
+        <div style="max-width:420px; margin:48px auto;">
+            <div class="eyebrow" style="color:var(--lime);">Restricted Access</div>
+            <h1 class="section-title" style="font-size:34px; margin-bottom:20px;">CMS Login.</h1>
+
+            <form method="post" action="/admin/login" class="contact-card">
+                {{ csrf_field() }}
+
+                <div class="field">
+                    <label for="aEmail">Email Admin</label>
+                    <input id="aEmail" type="email" name="email" placeholder="ergi2gt@gmail.com" required>
+                </div>
+                <div class="field">
+                    <label for="aPass">Password</label>
+                    <input id="aPass" type="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-lime" style="width:100%;">Masuk CMS &rarr;</button>
+            </form>
+        </div>
+    {% else %}
+        <div class="section-header" style="margin-bottom:28px;">
+            <div>
+                <div class="eyebrow" style="color:var(--lime);">db_portofolio // Live Control (Laravel Rust)</div>
+                <h1 class="section-title" style="font-size:38px;">Manage Portfolio.</h1>
+            </div>
+            <span class="live-clock">
+                <span class="pulse-dot"></span>
+                {{ project_count }} Projects &middot; {{ message_count }} Messages
+            </span>
+        </div>
+
+        <div class="contact-grid" style="margin-bottom:48px;">
+            <!-- Form Tambah Proyek -->
+            <div class="contact-card">
+                <h2 style="font-family:var(--font-display); margin:0 0 18px; font-size:20px; text-transform:uppercase;">+ Tambah Proyek Baru</h2>
+                <form method="post" action="/admin/projects">
+                    {{ csrf_field() }}
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label>Kode</label>
+                            <input type="text" name="kode" placeholder="PRJ-06" required>
+                        </div>
+                        <div class="field">
+                            <label>Tahun</label>
+                            <input type="text" name="tahun" value="{{ current_year }}" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Judul Proyek</label>
+                        <input type="text" name="judul" placeholder="Nama proyek Anda" required>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label>Kategori</label>
+                            <select name="kategori">
+                                <option value="WEB">WEB</option>
+                                <option value="AI & ML">AI &amp; ML</option>
+                                <option value="INFRA">INFRA</option>
+                                <option value="DESIGN">DESIGN</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Tech Stack (pisahkan koma)</label>
+                            <input type="text" name="tech_stack" placeholder="Rust, Laravel Rust, MySQL">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Ringkasan</label>
+                        <textarea name="ringkasan" rows="3" required></textarea>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label>URL Live (opsional)</label>
+                            <input type="text" name="url_live" placeholder="https://...">
+                        </div>
+                        <div class="field">
+                            <label>URL GitHub (opsional)</label>
+                            <input type="text" name="url_repo" placeholder="https://github.com/...">
+                        </div>
+                    </div>
+
+                    <label style="display:flex; align-items:center; gap:8px; margin-bottom:16px; font-size:13px; color:var(--dark-muted); cursor:pointer;">
+                        <input type="checkbox" name="is_featured" value="1" style="width:auto;">
+                        Tandai sebagai Featured
+                    </label>
+
+                    <button type="submit" class="btn btn-lime" style="width:100%;">Simpan Proyek</button>
+                </form>
+            </div>
+
+            <!-- Daftar Proyek -->
+            <div class="contact-card">
+                <h2 style="font-family:var(--font-display); margin:0 0 18px; font-size:20px; text-transform:uppercase;">Daftar Proyek ({{ project_count }})</h2>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    {% for p in projects %}
+                        <div style="padding:14px 16px; background:var(--dark); border:1px solid var(--dark-border); border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                            <div>
+                                <div style="font-family:var(--font-mono); font-size:11px; color:var(--lime);">
+                                    {{ p.kode }} &middot; {{ p.kategori }} &middot; {{ p.tahun }}
+                                </div>
+                                <div style="font-weight:700; margin-top:2px;">{{ p.judul }}</div>
+                            </div>
+                            <form method="post" action="/admin/projects/delete" onsubmit="return confirm('Hapus proyek ini?')" style="margin:0;">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="id" value="{{ p.id }}">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Hapus</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Kotak Masuk Pesan -->
+        <section id="messages" class="contact-card">
+            <h2 style="font-family:var(--font-display); margin:0 0 18px; font-size:20px; text-transform:uppercase;">Kotak Masuk Pesan ({{ message_count }})</h2>
+            {% if not messages %}
+                <p style="color:var(--dark-muted); margin:0;">Belum ada pesan masuk dari pengunjung.</p>
+            {% else %}
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    {% for m in messages %}
+                        <div style="padding:16px; background:var(--dark); border:1px solid {{ 'var(--dark-border)' if m.dibaca else 'var(--lime)' }}; border-radius:10px;">
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                                <div>
+                                    <strong>{{ m.nama }}</strong>
+                                    <span style="color:var(--dark-muted); font-family:var(--font-mono); font-size:12px;">&lt;{{ m.email }}&gt;</span>
+                                    <span style="color:var(--lime); font-family:var(--font-mono); font-size:11px; margin-left:8px;">{{ m.subjek }}</span>
+                                </div>
+                                <div style="display:flex; gap:6px;">
+                                    {% if not m.dibaca %}
+                                        <form method="post" action="/admin/messages/read" style="margin:0;">
+                                            {{ csrf_field() }}
+                                            <input type="hidden" name="id" value="{{ m.id }}">
+                                            <button type="submit" class="btn btn-lime btn-sm">Tandai Dibaca</button>
+                                        </form>
+                                    {% endif %}
+                                    <form method="post" action="/admin/messages/delete" onsubmit="return confirm('Hapus pesan ini?')" style="margin:0;">
+                                        {{ csrf_field() }}
+                                        <input type="hidden" name="id" value="{{ m.id }}">
+                                        <button type="submit" class="btn btn-outline-light btn-sm">Hapus</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <p style="margin:0; color:var(--dark-muted); font-size:14px; white-space:pre-line;">{{ m.pesan }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+</main>
+
+</body>
+</html>

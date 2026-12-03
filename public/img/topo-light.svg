@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <path id="b" d="M0,-100 C55,-98 104,-62 112,-8 C120,46 86,96 30,106 C-26,116 -88,94 -108,40 C-128,-14 -104,-72 -60,-92 C-40,-100 -20,-101 0,-100 Z"/>
+  </defs>
+  <g stroke="#DFE1D5" stroke-width="1.2" vector-effect="non-scaling-stroke">
+    <g transform="translate(300 260)">
+      <use href="#b" transform="scale(0.35)"/><use href="#b" transform="scale(0.7) rotate(6)"/><use href="#b" transform="scale(1.05) rotate(12)"/><use href="#b" transform="scale(1.4) rotate(18)"/><use href="#b" transform="scale(1.75) rotate(24)"/><use href="#b" transform="scale(2.1) rotate(30)"/><use href="#b" transform="scale(2.45) rotate(36)"/><use href="#b" transform="scale(2.8) rotate(42)"/><use href="#b" transform="scale(3.15) rotate(48)"/>
+    </g>
+    <g transform="translate(940 640)">
+      <use href="#b" transform="scale(0.4) rotate(-10)"/><use href="#b" transform="scale(0.8) rotate(-16)"/><use href="#b" transform="scale(1.2) rotate(-22)"/><use href="#b" transform="scale(1.6) rotate(-28)"/><use href="#b" transform="scale(2) rotate(-34)"/><use href="#b" transform="scale(2.4) rotate(-40)"/><use href="#b" transform="scale(2.8) rotate(-46)"/><use href="#b" transform="scale(3.2) rotate(-52)"/>
+    </g>
+  </g>
+</svg>

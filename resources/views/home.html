@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ergigibrani.my.id — Ergi Gibrani</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Personal web profile & arsip karya Ergi Gibrani — ergigibrani.my.id.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Mona+Sans:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+
+<div class="page-curtain" id="pageCurtain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- PRELOADER (Full-Bleed Neon Lime) -->
+<div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-mark">EG.</div>
+    <div class="preloader-label">LOAD ERGI</div>
+</div>
+
+<!-- FIXED 2-SIDE ADAPTIVE HEADER (EXACT LANDONORRIS.COM VIDEO LAYOUT) -->
+<header class="ln-header" id="siteHeader" data-theme="light">
+    <div class="hdr-left">
+        <a class="hdr-wordmark" href="#top">
+            <span class="hdr-mono">EG</span>
+            <span class="hdr-stack">
+                <span>ERGI</span>
+                <span>GIBRANI</span>
+            </span>
+        </a>
+    </div>
+
+    <div class="hdr-right">
+        <a class="ln-btn" href="https://uas.ergigibrani.my.id" target="_blank" rel="noopener">
+            <span>NexusAI</span>
+            <span class="ln-arr">&nearr;</span>
+        </a>
+        <button type="button" class="menu-btn" id="menuToggle" data-theme="light" aria-label="Buka menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- FULLSCREEN DEEP OLIVE NAVIGATION OVERLAY -->
+<nav class="nav-overlay topo-dark" id="navOverlay" aria-label="Menu navigasi penuh">
+    <div class="overlay-links">
+        <a class="overlay-link is-active" href="#top" data-nav-target="top">
+            Home
+            <svg class="squiggle" viewBox="0 0 320 26" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 15 Q 45 4, 86 14 T 168 13 T 250 14 T 316 11" stroke="#D2FF00" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+        </a>
+        <a class="overlay-link" href="#journey" data-nav-target="journey">
+            Journey
+            <svg class="squiggle" viewBox="0 0 320 26" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 15 Q 45 4, 86 14 T 168 13 T 250 14 T 316 11" stroke="#D2FF00" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+        </a>
+        <a class="overlay-link" href="#archive" data-nav-target="archive">
+            Hall of Fame
+            <svg class="squiggle" viewBox="0 0 320 26" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 15 Q 45 4, 86 14 T 168 13 T 250 14 T 316 11" stroke="#D2FF00" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+        </a>
+        <a class="overlay-link" href="#contact" data-nav-target="contact">
+            Contact
+            <svg class="squiggle" viewBox="0 0 320 26" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 15 Q 45 4, 86 14 T 168 13 T 250 14 T 316 11" stroke="#D2FF00" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+        </a>
+    </div>
+
+    <div class="overlay-foot">
+        <span>ERGI GIBRANI &middot; MOJOKERTO, ID</span>
+        <div class="overlay-socials">
+            <a href="https://github.com/brannnrg" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://uas.ergigibrani.my.id" target="_blank" rel="noopener">NexusAI</a>
+            <a href="mailto:ergi2gt@gmail.com">Email</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ======================================================================
+     SECTION 1A: HERO (OFF-WHITE TOPO + CURSOR FLUID BLOB MASK + CORNER HUD)
+     ====================================================================== -->
+<section class="hero-stage topo-light" id="top" data-nav-theme="light">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-centerpiece" id="heroCenter" data-cursor="SCAN">
+        <!-- Base Monochrome Wireframe Layer -->
+        <div class="hero-layer hero-base">
+            <svg class="hero-wireframe" viewBox="0 0 400 440" fill="none" aria-hidden="true">
+                <ellipse cx="200" cy="210" rx="158" ry="185" stroke="#11120E" stroke-width="1"/>
+                <ellipse cx="200" cy="210" rx="110" ry="185" stroke="#11120E" stroke-width="1"/>
+                <ellipse cx="200" cy="210" rx="56" ry="185" stroke="#11120E" stroke-width="1"/>
+                <line x1="42" y1="210" x2="358" y2="210" stroke="#11120E" stroke-width="1"/>
+                <path d="M52 155 Q200 185 348 155" stroke="#11120E" stroke-width="1"/>
+                <path d="M52 265 Q200 235 348 265" stroke="#11120E" stroke-width="1"/>
+                <rect x="92" y="158" width="216" height="72" rx="36" stroke="#11120E" stroke-width="1.5"/>
+            </svg>
+            <div class="hero-top-pill">MOJOKERTO &middot; 2026</div>
+            <div class="hero-title-main">ERGI<br>GIBRANI</div>
+            <div class="hero-sub-main">Personal Profile &middot; 2026</div>
+        </div>
+
+        <!-- Cursor-Revealed Night-Paddock + Electric Lime Visor Lens (exact same geometry!) -->
+        <div class="hero-layer hero-reveal" id="heroReveal" aria-hidden="true">
+            <svg class="hero-wireframe" viewBox="0 0 400 440" fill="none" style="opacity:0.45;" aria-hidden="true">
+                <ellipse cx="200" cy="210" rx="158" ry="185" stroke="#D2FF00" stroke-width="1.2"/>
+                <ellipse cx="200" cy="210" rx="110" ry="185" stroke="#D2FF00" stroke-width="1.2"/>
+                <ellipse cx="200" cy="210" rx="56" ry="185" stroke="#D2FF00" stroke-width="1.2"/>
+                <line x1="42" y1="210" x2="358" y2="210" stroke="#D2FF00" stroke-width="1.2"/>
+                <rect x="92" y="158" width="216" height="72" rx="36" stroke="#D2FF00" stroke-width="1.8"/>
+            </svg>
+            <div class="hero-top-pill is-lime">MOJOKERTO &middot; 2026</div>
+            <div class="hero-title-main is-lime">ERGI<br>GIBRANI</div>
+            <div class="hero-sub-main is-lime">Personal Profile &middot; 2026</div>
+        </div>
+    </div>
+
+    <div class="hero-hint">Gerakkan kursor / geser jari di kartu &middot; atau tekan Tap to Lock</div>
+
+    <!-- Bottom HUD Row (Corner-anchored on Desktop, clean stacked bar on Mobile) -->
+    <div class="hero-hud-row">
+        <div class="hud-bl">
+            <div class="hud-kicker">
+                <span>LIVE FEATURED</span>
+                <span id="liveClock">--:--:-- WIB</span>
+            </div>
+            <div class="hud-main">
+                <div>
+                    <div class="hud-title">NEXUSAI</div>
+                    <div class="hud-sub">uas.ergigibrani.my.id</div>
+                </div>
+                <svg width="46" height="34" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+                    <path d="M6 25 C6 12, 16 6, 26 8 C35 10, 41 16, 38 23 C35 29, 22 27, 15 28 C10 29, 6 28, 6 25 Z" stroke="#11120E" stroke-width="2.2"/>
+                    <circle cx="26" cy="8" r="3.5" fill="#D2FF00" stroke="#11120E" stroke-width="1.5"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="hud-br">
+            <button type="button" class="lock-switch" id="tapLock">
+                <span class="pill-dot"></span>
+                <span class="lock-label">TAP TO LOCK</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================
+     SECTION 1B: MESSAGE FROM ERGI (DEEP OLIVE + OPPOSING MARQUEES)
+     ====================================================================== -->
+<section class="message-sec topo-dark" id="messageSec" data-nav-theme="olive">
+    <div class="eyebrow-light">ABOUT ERGI</div>
+
+    <div class="opposing-stage">
+        <div class="bg-marquees" aria-hidden="true">
+            <div class="bg-m-row bg-m-serif" id="bgMarqueeTop">
+                <span>Crafted with intent</span>
+                <span>&middot;</span>
+                <span>Built to ship</span>
+                <span>&middot;</span>
+                <span>Crafted with intent</span>
+                <span>&middot;</span>
+                <span>Built to ship</span>
+            </div>
+            <div class="bg-m-row bg-m-sans" id="bgMarqueeBot">
+                <span>ERGI GIBRANI</span>
+                <span>&middot;</span>
+                <span>PERSONAL PROFILE</span>
+                <span>&middot;</span>
+                <span>ERGI GIBRANI</span>
+                <span>&middot;</span>
+                <span>PERSONAL PROFILE</span>
+            </div>
+        </div>
+
+        <div class="portrait-card">
+            <div class="portrait-caption">MOJOKERTO // 2026</div>
+            <div style="text-align:center;">
+                <div class="portrait-monogram" style="color:var(--lime); opacity:1;">EG</div>
+                <div style="font-family:var(--font-serif); font-style:italic; font-size:24px; color:var(--offwhite); margin-top:8px;">Ergi Gibrani</div>
+            </div>
+            <div class="portrait-caption">{{ total_projects_padded }} ARCHIVED WORKS</div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================
+     SECTION 2: MANIFESTO STATEMENT (BLOCK-WIPE OLIVE-LIME REVEAL 00:02-00:03)
+     ====================================================================== -->
+<section class="manifesto-sec topo-dark" data-nav-theme="olive">
+    <div class="wrap">
+        <div class="eyebrow-light">
+            <span class="wipe-line" data-wipe="lime" data-dir="ttb" style="--wi:0"><span class="wipe-txt">MOJOKERTO, INDONESIA &middot; SINCE 2023</span></span>
+        </div>
+        <p class="manifesto-text">
+            <span class="wipe-line" data-wipe="olive" data-dir="ltr" style="--wi:1"><span class="wipe-txt"><span class="em-serif">Building</span> digital products,</span></span><br>
+            <span class="wipe-line" data-wipe="olive" data-dir="rtl" style="--wi:2"><span class="wipe-txt">chasing <span class="em-serif">craft</span>, shipping ideas</span></span><br>
+            <span class="wipe-line" data-wipe="olive" data-dir="ltr" style="--wi:3"><span class="wipe-txt">that actually <span class="em-serif">live</span>. Defining</span></span><br>
+            <span class="wipe-line" data-wipe="olive" data-dir="rtl" style="--wi:4"><span class="wipe-txt">a personal <span class="em-serif">standard</span>.</span></span>
+        </p>
+    </div>
+</section>
+
+<!-- ======================================================================
+     SECTION 3: COLLAGE TIMELINE (SMOOTH SCROLL INTERPOLATION OLIVE -> LIGHT)
+     ====================================================================== -->
+<section class="timeline-sec topo-dark" id="timelineSec" data-nav-theme="olive">
+    <div class="wrap collage-stack" id="journey">
+        <div class="collage-row">
+            <article class="collage-card reveal" data-anim="slide-left">
+                <div class="collage-loc">
+                    <span>MOJOKERTO, 2026</span>
+                    <span class="rank-badge">1</span>
+                </div>
+                <div>
+                    <h3 class="collage-heading">NexusAI Token Store Live</h3>
+                    <p class="collage-body">
+                        Merilis katalog &amp; transaksi token AI berbasis Full-Stack PHP &amp; MySQL lengkap dengan
+                        pemisahan hak akses Admin/User dan penerbitan voucher API key.
+                    </p>
+                </div>
+            </article>
+            <div class="reveal" data-anim="slide-right">
+                <blockquote class="pull-quote">
+                    &ldquo;It doesn&rsquo;t matter where you <em>start</em>, it&rsquo;s how consistently you <em>build</em> from there.&rdquo;
+                </blockquote>
+                <div class="pull-quote-sig">&mdash; Ergi Gibrani, 2026</div>
+            </div>
+        </div>
+
+        <div class="collage-row is-right">
+            <article class="collage-card reveal" data-anim="slide-right">
+                <div class="collage-loc">
+                    <span>RESEARCH LAB, 2026</span>
+                    <span>AI &amp; DATA</span>
+                </div>
+                <div>
+                    <h3 class="collage-heading">SPK SAW &amp; Machine Learning</h3>
+                    <p class="collage-body">
+                        Eksplorasi metode Simple Additive Weighting untuk evaluasi properti Jabodetabek serta
+                        eksperimen klasifikasi dan analitik prediktif berbasis Python.
+                    </p>
+                </div>
+            </article>
+            <div class="reveal" data-anim="slide-left">
+                <blockquote class="pull-quote">
+                    &ldquo;Every project is a chance to push <em>clarity</em>, <em>speed</em>, and <em>personality</em> further.&rdquo;
+                </blockquote>
+                <div class="pull-quote-sig">&mdash; Personal Standard</div>
+            </div>
+        </div>
+
+        <div class="collage-row">
+            <article class="collage-card reveal" data-anim="diag-left">
+                <div class="collage-loc">
+                    <span>NETWORK LAB, 2025</span>
+                    <span>ROUTING</span>
+                </div>
+                <div>
+                    <h3 class="collage-heading">MikroTik Topology &amp; Web Foundations</h3>
+                    <p class="collage-body">
+                        Mempelajari arsitektur jaringan, VLAN, firewall, serta fondasi rekayasa web yang kuat
+                        sebelum merakit proyek-proyek produksi mandiri.
+                    </p>
+                </div>
+            </article>
+            <article class="collage-card reveal" data-anim="diag-right">
+                <div class="collage-loc">
+                    <span>ERGIGIBRANI.MY.ID, 2026</span>
+                    <span>PROFILE</span>
+                </div>
+                <div>
+                    <h3 class="collage-heading">Personal Identity Online</h3>
+                    <p class="collage-body">
+                        Menyatukan seluruh karya, eksperimen, dan saluran komunikasi dalam satu rumah digital
+                        dengan identitas visual yang tegas dan bebas template pasaran.
+                    </p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Full-Bleed Dark Atmospheric Divider -->
+<div class="atmospheric-banner" data-nav-theme="dark">
+    <p class="banner-big">
+        <span class="reveal" data-anim="slide-left" style="display:inline-block;">DESIGNED TO STAND OUT.</span><br>
+        <span class="reveal" data-anim="slide-right" style="display:inline-block;"><span>BUILT TO WORK.</span></span>
+    </p>
+</div>
+
+<!-- ======================================================================
+     SECTION 5: PROJECTS HALL OF FAME (NEAR-BLACK + 2-COL NOTCHED CARDS)
+     ====================================================================== -->
+<section class="hof-sec" id="archive" data-nav-theme="dark">
+    <div class="wrap">
+        <div class="hof-header">
+            <h2 class="hof-title">
+                <span class="h-sans"><span class="wipe-line" data-wipe="lime" data-dir="ttb" style="--wi:0"><span class="wipe-txt">Projects</span></span></span>
+                <span class="h-serif"><span class="wipe-line" data-wipe="lime" data-dir="btt" style="--wi:1"><span class="wipe-txt">Hall of Fame</span></span></span>
+            </h2>
+            <div>
+                <p class="hof-intro">
+                    <span class="wipe-line" data-wipe="lime" data-dir="rtl" style="--wi:2"><span class="wipe-txt">Kumpulan proyek pilihan yang telah dibangun dan dirilis.</span></span><br>
+                    <span class="wipe-line" data-wipe="lime" data-dir="ltr" style="--wi:3"><span class="wipe-txt">Arahkan kursor pada kartu untuk pratinjau, atau klik untuk detail lengkap.</span></span>
+                </p>
+                <div class="hof-filters" id="hofFilters" role="group" aria-label="Filter kategori proyek">
+                    <span class="hof-pill-slider" id="hofPillSlider" aria-hidden="true"></span>
+                    <button type="button" class="hof-pill active" data-hof-filter="ALL">All ({{ total_projects }})</button>
+                    <button type="button" class="hof-pill" data-hof-filter="WEB">Web</button>
+                    <button type="button" class="hof-pill" data-hof-filter="AI & ML">AI &amp; ML</button>
+                    <button type="button" class="hof-pill" data-hof-filter="INFRA">Network</button>
+                    <button type="button" class="hof-pill" data-hof-filter="DESIGN">Design</button>
+                </div>
+            </div>
+        </div>
+
+        {% if db_error %}
+            <div class="alert alert-error">
+                Database <code>db_portofolio</code> belum terhubung. Pastikan MySQL berjalan dan konfigurasi <code>.env</code> sudah sesuai.
+            </div>
+        {% else %}
+            <div class="hof-grid">
+                {% for p in projects %}
+                    <div class="notched-wrap reveal" data-anim="{{ p.dir_anim }}" data-hof-card data-cat="{{ p.kategori }}">
+                        <article class="notched-card js-open-project"
+                                 tabindex="0"
+                                 data-cursor="VIEW"
+                                 data-kode="{{ p.kode }}"
+                                 data-tahun="{{ p.tahun }}"
+                                 data-judul="{{ p.judul }}"
+                                 data-ringkasan="{{ p.ringkasan }}"
+                                 data-stack="{{ p.tech_stack }}"
+                                 data-live="{{ p.url_live }}"
+                                 data-repo="{{ p.url_repo }}">
+                            <div class="notched-beam" aria-hidden="true"></div>
+                            <div class="notched-top">
+                                <span class="notched-code-pill"><span class="live-pulse-dot"></span>{{ p.kode }}</span>
+                                <span>{{ p.kategori }}</span>
+                            </div>
+
+                            <div class="notched-emblem">
+                                <div class="motion-preview motion-preview--{{ 'web' if p.kategori == 'WEB' else ('ai' if p.kategori == 'AI & ML' else ('infra' if p.kategori == 'INFRA' else 'design')) }}" aria-hidden="true">
+                                    {% if p.kategori == 'WEB' %}
+                                        <div class="mp-window">
+                                            <div class="mp-dots"><span></span><span></span><span></span></div>
+                                            <div class="mp-bars">
+                                                <span style="--w:82%;--d:0s"></span>
+                                                <span style="--w:56%;--d:0.35s"></span>
+                                                <span style="--w:94%;--d:0.7s"></span>
+                                                <span style="--w:68%;--d:1.05s"></span>
+                                            </div>
+                                        </div>
+                                    {% elif p.kategori == 'AI & ML' %}
+                                        <svg class="mp-neural" viewBox="0 0 220 96" fill="none">
+                                            <path class="mp-wave" d="M8 66 Q 42 18, 76 52 T 144 46 T 212 30" stroke="#D2FF00" stroke-width="2" stroke-linecap="round"/>
+                                            <path class="mp-wave mp-wave-2" d="M8 34 Q 48 80, 92 40 T 168 58 T 212 68" stroke="rgba(243,244,236,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+                                            <circle class="mp-node" cx="44" cy="40" r="4" fill="#D2FF00"/>
+                                            <circle class="mp-node" cx="110" cy="48" r="4.5" fill="#D2FF00"/>
+                                            <circle class="mp-node" cx="176" cy="38" r="4" fill="#D2FF00"/>
+                                        </svg>
+                                    {% elif p.kategori == 'INFRA' %}
+                                        <svg class="mp-topo" viewBox="0 0 220 96" fill="none">
+                                            <line class="mp-packet" x1="26" y1="48" x2="110" y2="22" stroke="#D2FF00" stroke-width="1.8" stroke-dasharray="6 6"/>
+                                            <line class="mp-packet" x1="110" y1="22" x2="194" y2="48" stroke="#D2FF00" stroke-width="1.8" stroke-dasharray="6 6"/>
+                                            <line class="mp-packet" x1="26" y1="48" x2="110" y2="74" stroke="rgba(243,244,236,0.45)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                                            <line class="mp-packet" x1="110" y1="74" x2="194" y2="48" stroke="rgba(243,244,236,0.45)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                                            <rect x="16" y="38" width="20" height="20" rx="5" fill="#171914" stroke="#D2FF00" stroke-width="1.8"/>
+                                            <rect x="100" y="12" width="20" height="20" rx="5" fill="#D2FF00"/>
+                                            <rect x="100" y="64" width="20" height="20" rx="5" fill="#171914" stroke="#F3F4EC" stroke-width="1.5"/>
+                                            <rect x="184" y="38" width="20" height="20" rx="5" fill="#171914" stroke="#D2FF00" stroke-width="1.8"/>
+                                        </svg>
+                                    {% else %}
+                                        <div class="mp-orb"></div>
+                                    {% endif %}
+                                </div>
+                                <div class="notched-code-giant">{{ p.kode }}</div>
+                            </div>
+
+                            <!-- Hover Reveal Layer (like Helmet Wearing Photo Reveal) -->
+                            <div class="notched-hover-layer">
+                                <div class="eyebrow-light" style="margin:0; color:var(--lime);">
+                                    {{ p.kode }} &middot; {{ p.kategori }}
+                                </div>
+                                <h3 class="notched-name">{{ p.judul }}</h3>
+                                <p style="margin:0; font-size:14px; color:var(--light-muted); line-height:1.55;">
+                                    {{ p.ringkasan }}
+                                </p>
+                                {% if p.stacks %}
+                                    <div class="stack-row">
+                                        {% for st in p.stacks %}
+                                            <span class="stack-tag">{{ st }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div style="display:flex; gap:8px; margin-top:6px;">
+                                    <span class="ln-btn" style="padding:8px 14px; font-size:11px;">Open Specs &rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="notched-bottom">
+                                <h3 class="notched-name">{{ p.judul }}</h3>
+                                <span class="notched-year">{{ p.tahun }}</span>
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="hof-cta-bottom">
+            <p class="hof-cta-prompt">
+                <span class="wipe-line" data-wipe="lime" style="--wi:0"><span class="wipe-txt">See live code and latest builds on GitHub</span></span>
+            </p>
+            <a class="ln-btn" href="https://github.com/brannnrg" target="_blank" rel="noopener">
+                <span>View GitHub</span>
+                <span class="ln-arr">&nearr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================
+     CURVED VISOR TRANSITION + SECTION 6: FLAGSHIP SPOTLIGHT (CHAMPION STYLE)
+     ====================================================================== -->
+<div class="visor-transition topo-light" data-nav-theme="light">
+    <div class="visor-curve" aria-hidden="true"></div>
+
+    <section class="flagship-sec">
+        <div class="wrap flagship-grid">
+            <div>
+                <h2 class="champ-title">
+                    <span class="c-sans"><span class="wipe-line" data-wipe="dark" data-dir="rtl" style="--wi:0"><span class="wipe-txt">Flagship</span></span></span>
+                    <span class="c-serif"><span class="wipe-line" data-wipe="dark" data-dir="btt" style="--wi:1"><span class="wipe-txt">Release</span></span></span>
+                </h2>
+                <p style="font-size:16px; color:var(--ink-muted); max-width:460px; margin:0 0 26px;">
+                    <strong>NexusAI Token Store</strong> — proyek unggulan katalog dan transaksi paket API Token AI
+                    yang sudah aktif online dengan pemisahan peran Admin &amp; User, pemesanan atomik, serta penerbitan API key.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <a class="ln-btn" href="https://uas.ergigibrani.my.id" target="_blank" rel="noopener">
+                        <span>Visit NexusAI</span>
+                        <span class="ln-arr">&nearr;</span>
+                    </a>
+                    <a class="ln-btn ln-btn-dark" href="https://github.com/brannnrg/Nexusai" target="_blank" rel="noopener">
+                        <span>Source Code</span>
+                        <span class="ln-arr">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="champ-visual">
+                <div class="champ-card-main reveal" data-anim="zoom-in">
+                    <span class="champ-crest">EG &middot; 01 EDITION</span>
+                    <div style="font-family:var(--font-sans); font-weight:900; font-size:28px; line-height:1.05; letter-spacing:-0.03em; margin-bottom:10px;">
+                        NEXUSAI<br>TOKEN STORE
+                    </div>
+                    <div style="font-family:var(--font-mono); font-size:12px; color:var(--lime);">
+                        https://uas.ergigibrani.my.id
+                    </div>
+                    <p style="font-size:13.5px; color:var(--light-muted); margin:14px 0 0;">
+                        Full-Stack PHP 8.3 &middot; MySQL 4 Tabel &middot; RBAC &middot; Live Order &amp; API Key Voucher.
+                    </p>
+                </div>
+
+                <div class="champ-card-side reveal" data-anim="slide-right">
+                    <div style="font-weight:800; letter-spacing:0.1em; margin-bottom:10px;">HIGHLIGHTS</div>
+                    <div style="line-height:1.9;">
+                        01 / LIVE PRODUCTION<br>
+                        02 / 15 AI MODELS<br>
+                        03 / 5 PROVIDERS<br>
+                        04 / HTTPS ACTIVE
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ======================================================================
+     SECTION 7: MARQUEE STRIP (PARTNERS / INTERESTS)
+     ====================================================================== -->
+<section class="partners-sec topo-light" data-nav-theme="light">
+    <div class="diag-accent-word" id="diagAccentWord" aria-hidden="true">Explore</div>
+    <div class="wrap partners-head">
+        <h2 class="partners-title">
+            <span class="p-sans"><span class="wipe-line" data-wipe="dark" data-dir="ttb" style="--wi:0"><span class="wipe-txt">Focus</span></span></span>
+            <span class="p-serif"><span class="wipe-line" data-wipe="dark" data-dir="rtl" style="--wi:1"><span class="wipe-txt">&amp; interests</span></span></span>
+        </h2>
+        <p style="margin:0; color:var(--ink-muted); max-width:440px;">
+            Area eksplorasi utama yang terus saya kembangkan lewat proyek kuliah, eksperimen mandiri, dan rilisan publik.
+        </p>
+    </div>
+
+    <div class="logo-marquee" aria-hidden="true">
+        <div class="logo-track">
+            <span>WEB</span><span>&bull;</span>
+            <span>DATA ANALIS</span><span>&bull;</span>
+            <span>MARKETING</span><span>&bull;</span>
+            <span>DEVELOPER APP</span><span>&bull;</span>
+            <span>WEB</span><span>&bull;</span>
+            <span>DATA ANALIS</span><span>&bull;</span>
+            <span>MARKETING</span><span>&bull;</span>
+            <span>DEVELOPER APP</span><span>&bull;</span>
+            <span>WEB</span><span>&bull;</span>
+            <span>DATA ANALIS</span><span>&bull;</span>
+            <span>MARKETING</span><span>&bull;</span>
+            <span>DEVELOPER APP</span><span>&bull;</span>
+            <span>WEB</span><span>&bull;</span>
+            <span>DATA ANALIS</span><span>&bull;</span>
+            <span>MARKETING</span><span>&bull;</span>
+            <span>DEVELOPER APP</span><span>&bull;</span>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================
+     SECTION 8: FANNED 7-CARD DECK + CONTACT FORM (GLOWS INTO LIME FOOTER)
+     ====================================================================== -->
+<section class="socials-sec" id="contact" data-nav-theme="light">
+    <div class="wrap">
+        <h2 class="partners-title" style="margin-bottom:6px;">
+            <span class="p-sans"><span class="wipe-line" data-wipe="dark" data-dir="btt" style="--wi:0"><span class="wipe-txt">What&rsquo;s Up</span></span></span>
+            <span class="p-serif"><span class="wipe-line" data-wipe="dark" data-dir="rtl" style="--wi:1"><span class="wipe-txt">On Socials</span></span></span>
+        </h2>
+
+        <!-- 7-Card Symmetrically Fanned Deck (Starts Stacked -> Fans Out on Scroll 00:16 -> 00:17) -->
+        <div class="fanned-deck is-stacked" id="fannedDeck" aria-label="Kartu sorotan profil">
+            <a class="fan-card" data-idx="0" href="#top">
+                <span class="fan-tag">01 / BASE</span>
+                <span class="fan-title">Mojokerto,<br>Indonesia</span>
+            </a>
+            <a class="fan-card" data-idx="1" href="#archive">
+                <span class="fan-tag">02 / WEB</span>
+                <span class="fan-title">Full-Stack<br>PHP Apps</span>
+            </a>
+            <a class="fan-card" data-idx="2" href="#archive">
+                <span class="fan-tag">03 / AI</span>
+                <span class="fan-title">ML &amp; SPK<br>Research</span>
+            </a>
+            <a class="fan-card" data-idx="3" href="https://uas.ergigibrani.my.id" target="_blank" rel="noopener">
+                <span class="fan-tag">04 / LIVE</span>
+                <span class="fan-title">NexusAI<br>Token Store ↗</span>
+            </a>
+            <a class="fan-card" data-idx="4" href="https://github.com/brannnrg" target="_blank" rel="noopener">
+                <span class="fan-tag">05 / CODE</span>
+                <span class="fan-title">GitHub<br>@brannnrg</span>
+            </a>
+            <a class="fan-card" data-idx="5" href="#journey">
+                <span class="fan-tag">06 / LAB</span>
+                <span class="fan-title">Network &amp;<br>Systems</span>
+            </a>
+            <a class="fan-card" data-idx="6" href="#contactForm">
+                <span class="fan-tag">07 / TALK</span>
+                <span class="fan-title">Open to<br>Collaborate</span>
+            </a>
+        </div>
+
+        <div style="font-family:var(--font-serif); font-style:italic; font-size:26px; margin-bottom:6px;">
+            Connect with Ergi online
+        </div>
+        <div class="social-row">
+            <a href="https://github.com/brannnrg" target="_blank" rel="noopener">GITHUB</a>
+            <a href="https://uas.ergigibrani.my.id" target="_blank" rel="noopener">NEXUSAI</a>
+            <a href="mailto:ergi2gt@gmail.com">EMAIL</a>
+            <a href="/admin">ADMIN CMS</a>
+        </div>
+
+        <!-- Clean Contact Sheet -->
+        <div class="contact-sheet reveal" data-anim="zoom-in" id="contactForm">
+            <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:18px;">
+                <h3 style="margin:0; font-weight:900; font-size:22px; letter-spacing:-0.02em; text-transform:uppercase;">
+                    Send a Message
+                </h3>
+                <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-muted);">DIRECT TO ERGIGIBRANI.MY.ID</span>
+            </div>
+
+            {% if flash %}
+                <div class="alert {{ 'alert-success' if flash.kind == 'success' else 'alert-error' }}">
+                    {{ flash.message }}
+                </div>
+            {% endif %}
+
+            <form method="post" action="/contact">
+                {{ csrf_field() }}
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="cNama">Nama</label>
+                        <input id="cNama" type="text" name="nama" placeholder="Nama lengkap Anda" required>
+                    </div>
+                    <div class="field">
+                        <label for="cEmail">Email</label>
+                        <input id="cEmail" type="email" name="email" placeholder="nama@domain.com" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="cSubjek">Subjek</label>
+                    <input id="cSubjek" type="text" name="subjek" placeholder="Kolaborasi / Pertanyaan / Sapa">
+                </div>
+
+                <div class="field">
+                    <label for="cPesan">Pesan</label>
+                    <textarea id="cPesan" name="pesan" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                </div>
+
+                <button type="submit" class="ln-btn ln-btn-dark" style="width:100%;">
+                    <span>Send Message</span>
+                    <span class="ln-arr">&rarr;</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================
+     SECTION 9: FOOTER (INSET DEEP OLIVE CARD INSIDE NEON-LIME FRAME)
+     ====================================================================== -->
+<footer class="ln-footer-frame" data-nav-theme="olive">
+    <div class="ln-footer-card topo-dark">
+        <div class="ln-footer-top">
+            <div>
+                <div class="ftr-col-label">Pages</div>
+                <nav class="ftr-nav">
+                    <a href="#top"><span class="wipe-line" data-wipe="lime" style="--wi:0"><span class="wipe-txt">Home</span></span></a>
+                    <a href="#journey"><span class="wipe-line" data-wipe="lime" style="--wi:1"><span class="wipe-txt">Journey</span></span></a>
+                    <a href="#archive"><span class="wipe-line" data-wipe="lime" style="--wi:2"><span class="wipe-txt">Hall of Fame</span></span></a>
+                    <a href="/admin"><span class="wipe-line" data-wipe="lime" style="--wi:3"><span class="wipe-txt">Admin</span></span></a>
+                </nav>
+            </div>
+
+            <div class="ftr-center">
+                <span class="hdr-mono" style="width:40px; height:40px; font-size:15px; background:var(--lime); color:var(--black); margin-bottom:8px;">EG</span>
+                <div class="ftr-headline">
+                    <span class="wipe-line" data-wipe="olive" data-dir="btt" style="--wi:0"><span class="wipe-txt">ALWAYS <span class="f-serif">building</span></span></span><br>
+                    <span class="wipe-line" data-wipe="olive" data-dir="ttb" style="--wi:1"><span class="wipe-txt">THE <span class="f-serif">future.</span></span></span>
+                </div>
+                <a class="ln-btn" href="#contactForm">
+                    <span>Business Enquiries</span>
+                    <span class="ln-arr">&rarr;</span>
+                </a>
+            </div>
+
+            <div class="ftr-right">
+                <div class="ftr-col-label">Follow On</div>
+                <nav class="ftr-nav">
+                    <a href="https://github.com/brannnrg" target="_blank" rel="noopener"><span class="wipe-line" data-wipe="lime" data-dir="rtl" style="--wi:0"><span class="wipe-txt">GitHub</span></span></a>
+                    <a href="https://uas.ergigibrani.my.id" target="_blank" rel="noopener"><span class="wipe-line" data-wipe="lime" data-dir="rtl" style="--wi:1"><span class="wipe-txt">NexusAI</span></span></a>
+                    <a href="mailto:ergi2gt@gmail.com"><span class="wipe-line" data-wipe="lime" data-dir="rtl" style="--wi:2"><span class="wipe-txt">Email</span></span></a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="ftr-marquee" aria-hidden="true">
+            <div class="ftr-marquee-track">
+                <span>ERGI GIBRANI</span><span>&bull;</span>
+                <span>ERGIGIBRANI.MY.ID</span><span>&bull;</span>
+                <span>NEXUSAI</span><span>&bull;</span>
+                <span>MOJOKERTO 2026</span><span>&bull;</span>
+                <span>PERSONAL ARCHIVE</span><span>&bull;</span>
+                <span>ERGI GIBRANI</span><span>&bull;</span>
+                <span>ERGIGIBRANI.MY.ID</span><span>&bull;</span>
+                <span>NEXUSAI</span><span>&bull;</span>
+                <span>MOJOKERTO 2026</span><span>&bull;</span>
+                <span>PERSONAL ARCHIVE</span><span>&bull;</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="ln-legal-bar">
+        <span>&copy; {{ current_year }} Ergi Gibrani. All rights reserved.</span>
+        <span>ERGIGIBRANI.MY.ID</span>
+    </div>
+</footer>
+
+<!-- PROJECT SPEC MODAL -->
+<div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mJudul">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px;">
+            <div>
+                <div class="eyebrow-light" style="margin:0 0 4px; color:var(--lime);" id="mKode">PRJ-01</div>
+                <h3 style="margin:0; font-weight:900; font-size:26px; letter-spacing:-0.02em;" id="mJudul">Judul Proyek</h3>
+            </div>
+            <button type="button" class="ln-btn ln-btn-ghost" style="padding:7px 14px;" id="modalClose">Tutup &times;</button>
+        </div>
+        <p id="mRingkasan" style="color:var(--light-muted); margin:0 0 18px; line-height:1.65;"></p>
+        <div class="stack-row" id="mStack" style="margin-bottom:22px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a id="mLive" class="ln-btn" href="#" target="_blank" rel="noopener">Visit Live &nearr;</a>
+            <a id="mRepo" class="ln-btn ln-btn-ghost" href="#" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+        </div>
+    </div>
+</div>
+
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>
